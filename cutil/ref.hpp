@@ -467,6 +467,9 @@ public:
 
   WeakPtr<const T> weak_from_this() const noexcept { return weak_this; }
 
+  // make_ref を経由せず生成された Ref (nanobind caster 等) から weak_this を結び直す
+  void rebind_ref_from_this(const Ref<T>& r) const noexcept { weak_this = r; }
+
 protected:
   enable_ref_from_this() noexcept = default;
   enable_ref_from_this(const enable_ref_from_this&) noexcept {}
