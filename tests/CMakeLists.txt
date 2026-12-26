@@ -29,7 +29,20 @@ add_executable(tests_main
     test_prop_fuzz.cpp
     test_prop_version_fallback.cpp
     cutil_impl.cpp
+    nb_casters/test_nb_string.cpp
+    nb_casters/test_nb_path.cpp
+    nb_casters/test_nb_vector.cpp
+    nb_casters/test_nb_dict.cpp
+    nb_casters/test_nb_variant.cpp
+    nb_casters/test_nb_optional.cpp
+    nb_casters/test_nb_ref.cpp
+    nb_casters/test_nb_weakref.cpp
+    nb_casters/test_nb_leak.cpp
 )
+
+# nanobind casters のテストは組み込み Python 上で動かす (PyRun_SimpleString)
+nanobind_build_library(nanobind-static)
+target_link_libraries(tests_main PRIVATE nanobind-static Python::Python)
 
 # Link doctest header
 target_include_directories(tests_main PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../ext)

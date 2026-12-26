@@ -1,4 +1,5 @@
 #include "doctest.h"
+#include <algorithm>
 #include <cutil/dictionary.hpp>
 
 using cutil::dictionary;

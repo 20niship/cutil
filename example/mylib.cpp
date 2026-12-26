@@ -1,8 +1,8 @@
 #include <algorithm>
 #include <cutil/ref.hpp>
-#include <cutil/ref_nanobind.hpp>
+#include <cutil/nb_casters/ref.h>
 #include <cutil/string.hpp>
-#include <cutil/string_nanobind.hpp>
+#include <cutil/nb_casters/string.h>
 #include <iostream>
 #include <nanobind/nanobind.h>
 #include <nanobind/stl/string.h>
